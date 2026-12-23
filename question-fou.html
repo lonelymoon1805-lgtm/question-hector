@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Une question très sérieuse</title>
+<meta name="claude:search" content="Une page avec une question pour un ami : continuer à supporter en 2027. Deux boutons, Oui et Non : le Oui grandit et le Non disparaît peu à peu.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#ffd9e2;--texte:#5a0b2e;--oui:#d6195f;--non:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#33081c;--texte:#ffe3ec;--oui:#e8367a;--non:#5c1a39;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#33081c;--texte:#ffe3ec;--oui:#e8367a;--non:#5c1a39;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--fond);color:var(--texte);font-family:Fredoka,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:24px}
+.coeur{font-size:5rem;line-height:1}
+h1{margin:0;font-size:clamp(1.4rem,5.5vw,2.4rem);max-width:24ch}
+.boutons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;width:100%}
+button{font:700 1.2rem Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:.6em 1.6em;cursor:pointer;max-width:100%}
+#oui{background:var(--oui);color:#fff}
+#non{background:var(--non);color:var(--texte)}
+p{font-size:1.4rem;margin:0;max-width:24ch}
+[hidden]{display:none!important}
+.pluie{position:fixed;top:-3rem;pointer-events:none;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main id="demande">
+  <div class="coeur">🤪</div>
+  <h1 id="question" aria-live="polite">Hector, tu vas continuer à me supporter en 2027 ?</h1>
+  <div class="boutons"><button id="oui">Oui</button><button id="non">Non</button></div>
+</main>
+<main id="fin" hidden>
+  <div class="coeur">🥰</div>
+  <h1>Merci Hector, sage décision !</h1>
+  <p>Tu gardes la raison, je garde la folie 🤪🎉</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const textes = [
+  "Non, je suppose que c’était une erreur. Hector, tu vas continuer à me supporter en 2027 ?",
+  "Toi qui es si raisonnable, réfléchis bien. Hector, tu vas continuer à me supporter en 2027 ?",
+  "Sans toi, qui va calmer mes folies ? Hector, tu vas continuer à me supporter en 2027 ?",
+  "Je promets d’être un peu moins folle. Un tout petit peu. Hector, tu vas continuer à me supporter en 2027 ?",
+  "La décision la plus sage, c’est le Oui, et tu le sais. Hector, tu vas continuer à me supporter en 2027 ?",
+  "Dernière chance, avant que ma folie prenne le dessus. Hector, tu vas continuer à me supporter en 2027 ?"
+];
+let n = 0;
+$("non").onclick = () => {
+  $("question").textContent = textes[Math.min(n, textes.length - 1)];
+  n++;
+  $("oui").style.fontSize = (1.2 + n * 0.7) + "rem";
+  $("non").style.fontSize = (1.2 - n * 0.14) + "rem";
+  if (n >= 6) $("non").hidden = true;
+};
+$("oui").onclick = () => {
+  $("demande").hidden = true;
+  $("fin").hidden = false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const e = ["💖","💋","🤗","😘","💕"];
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("span");
+    s.className = "pluie";
+    s.textContent = e[i % e.length];
+    s.style.cssText = `left:${Math.random()*92}vw;font-size:${1+Math.random()*2}rem;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*2}s`;
+    s.onanimationend = () => s.remove();
+    document.body.appendChild(s);
+  }
+};
+</script>
+</body>
+</html>
